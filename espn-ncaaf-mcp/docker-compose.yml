@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  espn-ncaaf-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: espn-ncaaf-mcp-server
+    image: espn-ncaaf-mcp:latest
+    stdin_open: true
+    tty: true
+    environment:
+      # API Configuration
+      - ESPN_API_BASE_URL=${ESPN_API_BASE_URL:-https://site.api.espn.com}
+      - ESPN_CORE_API_BASE_URL=${ESPN_CORE_API_BASE_URL:-https://sports.core.api.espn.com}
+      - ESPN_WEB_API_BASE_URL=${ESPN_WEB_API_BASE_URL:-https://site.web.api.espn.com}
+      
+      # Rate Limiting
+      - RATE_LIMIT_REQUESTS_PER_SECOND=${RATE_LIMIT_REQUESTS_PER_SECOND:-1.0}
+      - RATE_LIMIT_MAX_RETRIES=${RATE_LIMIT_MAX_RETRIES:-3}
+      - RATE_LIMIT_BACKOFF_FACTOR=${RATE_LIMIT_BACKOFF_FACTOR:-2.0}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-30.0}
+      
+      # Cache Configuration
+      - CACHE_MAX_SIZE=${CACHE_MAX_SIZE:-500}
+      - CACHE_TTL_LIVE_GAMES=${CACHE_TTL_LIVE_GAMES:-30}
+      - CACHE_TTL_COMPLETED_GAMES=${CACHE_TTL_COMPLETED_GAMES:-300}
+      - CACHE_TTL_STATIC_DATA=${CACHE_TTL_STATIC_DATA:-3600}
+      - CACHE_TTL_STANDINGS=${CACHE_TTL_STANDINGS:-900}
+      - CACHE_TTL_RANKINGS=${CACHE_TTL_RANKINGS:-3600}
+      - CACHE_TTL_NEWS=${CACHE_TTL_NEWS:-600}
+      - CACHE_TTL_ODDS=${CACHE_TTL_ODDS:-300}
+      
+      # Logging
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_FORMAT=${LOG_FORMAT:-json}
+    # Optional volumes (uncomment if needed):
+    # volumes:
+    #   - ./logs:/app/logs  # Mount logs directory for persistent logs
+    #   - ./.env:/app/.env:ro  # Mount .env file for custom configuration
+    restart: unless-stopped
+    # MCP servers typically use stdio, so we keep stdin_open and tty
+    # For health checks, you might want to add a healthcheck endpoint later
+

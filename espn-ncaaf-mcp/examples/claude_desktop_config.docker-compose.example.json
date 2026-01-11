@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "espn-ncaaf-mcp": {
+      "command": "/usr/local/bin/espn-ncaaf-mcp"
+    }
+  }
+}
+

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "espn-ncaaf-mcp": {
+      "command": "python",
+      "args": [
+        "-m",
+        "espn_ncaaf_mcp.server"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/espn-ncaaf-mcp"
+      }
+    }
+  }
+}
+

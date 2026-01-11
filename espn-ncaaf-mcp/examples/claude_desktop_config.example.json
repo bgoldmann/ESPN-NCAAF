@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "espn-ncaaf-mcp": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "espn-ncaaf-mcp:latest"
+      ]
+    }
+  }
+}
+
